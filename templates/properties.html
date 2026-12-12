@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Properties</h2>
+
+    <a href="/register-property" class="btn bg-dark text-white">
+
+        + Register Property
+
+    </a>
+
+</div>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-dark">
+
+            <tr>
+
+                <th>Property ID</th>
+
+                <th>Title</th>
+
+                <th>City</th>
+
+                <th>Owner</th>
+
+                <th>Area (m²)</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for property in properties %}
+
+            <tr>
+
+                <td>{{ property.property_id }}</td>
+
+                <td>{{ property.title }}</td>
+
+                <td>{{ property.city }}</td>
+
+                <td>{{ property.owner }}</td>
+
+                <td>{{ property.area }}</td>
+
+                <td>
+
+                    {% if property.status == "ACTIVE" %}
+
+                        <span class="badge bg-success">
+
+                            {{ property.status }}
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger">
+
+                            {{ property.status }}
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a
+
+                        href="/property/{{ property.property_id }}"
+
+                        class="btn btn-sm btn-dark">
+
+                        View
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

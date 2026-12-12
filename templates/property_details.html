@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header bg-secondary text-white">
+
+                <h3>Property Details</h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table">
+
+                    <tr>
+                        <th width="30%">Property ID</th>
+                        <td>{{ property.property_id }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Title</th>
+                        <td>{{ property.title }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Address</th>
+                        <td>{{ property.address }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>City</th>
+                        <td>{{ property.city }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Area</th>
+                        <td>{{ property.area }} m²</td>
+                    </tr>
+
+                    <tr>
+                        <th>Current Owner</th>
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                {{ property.owner }}
+
+                            </span>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>
+
+                            {% if property.status=="ACTIVE" %}
+
+                                <span class="badge bg-success">
+
+                                    ACTIVE
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    {{ property.status }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    <tr>
+
+                        <th>Registration Date</th>
+
+                        <td>
+
+                            {{ property.registration_date }}
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4>Ownership History</h4>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if property.history %}
+
+        <table class="table table-striped">
+
+            <thead>
+
+            <tr>
+
+                <th>Previous Owner</th>
+
+                <th>New Owner</th>
+
+                <th>Date</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in property.history %}
+
+            <tr>
+
+                <td>{{ item.previous_owner }}</td>
+
+                <td>{{ item.new_owner }}</td>
+
+                <td>{{ item.date }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="alert alert-info">
+
+            No ownership transfer has been recorded.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<br>
+
+<a href="/properties"
+
+   class="btn btn-secondary">
+
+    ← Back to Properties
+
+</a>
+
+{% endblock %}

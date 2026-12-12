@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+
+                <h3 class="text-center">    
+
+                    Create Account
+
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                {% if error %}
+
+                <div class="alert alert-danger">
+
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Role</label>
+
+                        <select
+                            name="role"
+                            class="form-select">
+
+                            <option value="OWNER">
+
+                                Property Owner
+
+                            </option>
+
+                            <option value="ADMIN">
+
+                                Land Registry Officer
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        class="btn bg-dark text-white w-100">
+
+                        Register
+
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <a
+                    href="/login"
+                    class="btn btn-secondary w-100">
+
+                    Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

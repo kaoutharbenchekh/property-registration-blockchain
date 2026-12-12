@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Blockchain
+</h2>
+
+{% for block in blockchain %}
+
+<div class="card mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4>
+            Block #{{ block.index }}
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th width="25%">Hash</th>
+                <td style="word-break: break-all;">
+                    {{ block.hash }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Previous Hash</th>
+                <td style="word-break: break-all;">
+                    {{ block.previous_hash }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Timestamp</th>
+                <td>
+                    {{ block.timestamp }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Nonce</th>
+                <td>
+                    {{ block.nonce }}
+                </td>
+            </tr>
+
+        </table>
+
+        <h5 class="mt-4">
+
+            Transactions
+
+        </h5>
+
+        {% if block.transactions %}
+
+        <table class="table table-striped">
+
+            <thead class="table-primary">
+
+            <tr>
+
+                <th>Property ID</th>
+
+                <th>Type</th>
+
+                <th>Seller</th>
+
+                <th>Buyer</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for tx in block.transactions %}
+
+            <tr>
+
+                <td>{{ tx.property_id }}</td>
+
+                <td>
+
+                    {% if tx.transaction_type=="REGISTER" %}
+
+                        <span class="badge bg-success">
+
+                            REGISTER
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            TRANSFER
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>{{ tx.seller }}</td>
+
+                <td>{{ tx.buyer }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="alert alert-secondary">
+
+            Genesis Block (No Transactions)
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header bg-dark text-white">
+                <h3>Register Property</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Property ID</label>
+
+                        <input
+                                type="text"
+                                class="form-control"
+                                name="property_id"
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+
+                        <input
+                                type="text"
+                                class="form-control"
+                                name="title"
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+
+                        <input
+                                type="text"
+                                class="form-control"
+                                name="address"
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">City</label>
+
+                        <input
+                                type="text"
+                                class="form-control"
+                                name="city"
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Area (m²)</label>
+
+                        <input
+                                type="number"
+                                class="form-control"
+                                name="area"
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Owner</label>
+
+                        <input
+                                type="text"
+                                class="form-control"
+                                name="owner"
+                                required>
+                    </div>
+
+                    <button
+                            type="submit"
+                            class="btn bg-dark text-white">
+
+                        Register Property
+
+                    </button>
+
+                    <a href="/"
+                       class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </form>
+                {% if error %}
+
+                <div class="alert alert-danger">
+
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
